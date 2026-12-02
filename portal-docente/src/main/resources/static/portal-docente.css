@@ -770,3 +770,253 @@ footer {
         width: 100%;
     }
 }
+/* ========================================
+   MEJORAS VISUALES GENERALES
+======================================== */
+
+:root {
+    --color-principal: #173b68;
+    --color-principal-hover: #24558a;
+    --color-fondo: #f3f6fb;
+    --color-borde: #dce5ef;
+    --color-texto-secundario: #52657d;
+    --sombra-suave: 0 4px 14px rgba(24, 54, 90, 0.07);
+    --radio-panel: 12px;
+}
+
+/* ENCABEZADO */
+
+.encabezado {
+    box-shadow: 0 3px 12px rgba(15, 35, 60, 0.12);
+}
+
+.encabezado h1 {
+    font-size: 27px;
+    letter-spacing: 0.2px;
+}
+
+.encabezado p {
+    line-height: 1.5;
+}
+
+/* CONTENIDO PRINCIPAL */
+
+.contenedor {
+    padding-bottom: 25px;
+}
+
+.bienvenida {
+    margin-bottom: 28px;
+}
+
+.bienvenida h2 {
+    color: var(--color-principal);
+    font-size: 25px;
+    margin-top: 0;
+}
+
+.bienvenida p {
+    color: var(--color-texto-secundario);
+    line-height: 1.6;
+}
+
+/* PANELES Y TARJETAS */
+
+.panel,
+.tarjeta-curso {
+    border-radius: var(--radio-panel);
+    box-shadow: var(--sombra-suave);
+}
+
+.panel {
+    margin-bottom: 22px;
+}
+
+.panel h2,
+.panel h3 {
+    color: var(--color-principal);
+}
+
+.tarjeta-curso {
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.tarjeta-curso:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 8px 20px rgba(24, 54, 90, 0.11);
+}
+
+/* BOTONES */
+
+.tarjeta-curso button,
+.formulario-portal button,
+.registro-fila button,
+.formulario-calificacion button,
+.navegacion-estudiantes button {
+    transition: background-color 0.2s ease,
+                transform 0.2s ease,
+                box-shadow 0.2s ease;
+}
+
+.tarjeta-curso button:hover,
+.formulario-portal button:hover,
+.registro-fila button:hover,
+.formulario-calificacion button:hover,
+.navegacion-estudiantes button:hover {
+    box-shadow: 0 3px 8px rgba(23, 59, 104, 0.18);
+}
+
+/* FORMULARIOS */
+
+#selectorCurso,
+.campo-portal input,
+.campo-portal select,
+.registro-fila input,
+.registro-fila select,
+.formulario-calificacion input,
+.selector-estudiante select {
+    border: 1px solid #cbd7e5;
+    border-radius: 7px;
+    transition: border-color 0.2s ease,
+                box-shadow 0.2s ease;
+}
+
+#selectorCurso:focus,
+.campo-portal input:focus,
+.campo-portal select:focus,
+.registro-fila input:focus,
+.registro-fila select:focus,
+.formulario-calificacion input:focus,
+.selector-estudiante select:focus {
+    border-color: #5488c0;
+    box-shadow: 0 0 0 3px rgba(36, 93, 160, 0.12);
+    outline: none;
+}
+
+.campo-portal {
+    color: #34445a;
+    font-weight: 500;
+}
+
+/* TABLAS */
+
+table {
+    border-collapse: separate;
+    border-spacing: 0;
+    overflow: hidden;
+}
+
+th {
+    font-weight: 700;
+    padding: 15px 12px;
+}
+
+td {
+    padding: 13px 12px;
+}
+
+tbody tr:nth-child(even) {
+    background-color: #f8fafd;
+}
+
+tbody tr {
+    transition: background-color 0.15s ease;
+}
+
+tbody tr:hover {
+    background-color: #edf3fa;
+}
+
+/* REGISTROS Y SECCIONES */
+
+.lista-registros {
+    border: 1px solid var(--color-borde);
+    box-shadow: 0 2px 8px rgba(24, 54, 90, 0.04);
+}
+
+.seccion-plegable {
+    transition: box-shadow 0.2s ease;
+}
+
+.seccion-plegable[open] {
+    box-shadow: 0 3px 10px rgba(24, 54, 90, 0.06);
+}
+
+.ficha-encabezado,
+.resumen-academico,
+.datos-estudiante {
+    border-radius: 10px;
+}
+
+/* CALIFICACIONES */
+
+.tarjeta-evaluacion {
+    transition: box-shadow 0.2s ease;
+}
+
+.tarjeta-evaluacion:hover {
+    box-shadow: var(--sombra-suave);
+}
+
+.encabezado-calificaciones h2 {
+    margin-top: 0;
+}
+
+/* PIE DE PÁGINA */
+
+footer {
+    background: #ffffff;
+    border-top: 1px solid var(--color-borde);
+    font-size: 13px;
+}
+
+/* ACCESIBILIDAD */
+
+button,
+a,
+input,
+select {
+    font-family: inherit;
+}
+
+button:focus-visible,
+a:focus-visible {
+    outline: 3px solid #86b7fe;
+    outline-offset: 3px;
+}
+
+/* ADAPTACIÓN A PANTALLAS PEQUEÑAS */
+
+@media (max-width: 600px) {
+    .contenedor {
+        width: 92%;
+        margin-top: 22px;
+    }
+
+    .bienvenida h2 {
+        font-size: 22px;
+    }
+
+    .panel,
+    .tarjeta-curso {
+        padding: 17px;
+    }
+
+    .registro-fila {
+        gap: 10px;
+    }
+
+    .encabezado h1 {
+        font-size: 24px;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+        scroll-behavior: auto !important;
+        transition-duration: 0.01ms !important;
+        animation-duration: 0.01ms !important;
+    }
+}
